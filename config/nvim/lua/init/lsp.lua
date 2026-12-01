@@ -44,6 +44,7 @@ vim.lsp.enable({
   "mdx_analyzer",
   "metals",
   "move_analyzer",
+  "oxfmt",
   "pylsp",
   "pyrefly",
   "rubocop",
