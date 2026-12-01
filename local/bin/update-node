@@ -17,6 +17,7 @@ pnpm install \
   @nomicfoundation/solidity-language-server \
   @openai/codex \
   cspell \
+  oxfmt \
   sharp-cli \
   tombi \
   typescript
