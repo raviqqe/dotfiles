@@ -1,7 +1,0 @@
-#!/bin/sh
-
-set -e
-
-if [ $(uname) = Darwin ]; then
-  ln -sfn ~/.config/biome ~/Library/"Application Support"/biome
-fi
