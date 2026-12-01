@@ -21,15 +21,6 @@ vim.lsp.config("lua_ls", {
   },
 })
 
-vim.lsp.config('oxfmt', {
-  filetypes = {
-    'handlebars',
-    'json',
-    'markdown',
-    'yaml',
-  },
-})
-
 vim.lsp.config('rust_analyzer', {
   settings = {
     ['rust-analyzer'] = {
@@ -53,7 +44,6 @@ vim.lsp.enable({
   "mdx_analyzer",
   "metals",
   "move_analyzer",
-  "oxfmt",
   "pylsp",
   "pyrefly",
   "rubocop",
