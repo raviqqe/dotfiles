@@ -163,6 +163,15 @@ After loading this prompt, just wait for another instruction that actually descr
   - e.g. `gh pr create --draft`
   - Create pull requests ready for review only if users ask for them explicitly.
   - Pull requests ready for review notify reviewers and code owners before the users check the changes themselves.
+- Write pull request descriptions with the following sections in order.
+  - `## Problem(s)`: the problems that the pull request solves.
+  - `## Solution`: how the pull request solves the problems.
+  - `## Blockers` (optional): what blocks the merge of the pull request.
+    - e.g. manual tests and other issues or pull requests.
+  - `## References` (optional): resources related to the pull request.
+    - e.g. corresponding issues, related pull requests, and external documentation.
+  - Omit the optional sections if they have nothing to list.
+  - Fill in pull request templates instead if the repository has any.
 - Remove worktrees you created after completing your task.
   - e.g. `git worktree remove <path>`
   - Abandoned worktrees pile up on the file system and keep their branches from being checked out elsewhere.
