@@ -130,6 +130,24 @@ After loading this prompt, just wait for another instruction that actually descr
 - Ensure building, linting, and testing work as expected after making changes.
   - Figure out which tools or scripts you need to run depending on the languages and platforms.
 
+## Security
+
+- Never write secrets into code, configuration files, logs, or commit messages.
+  - e.g. API keys, passwords, private keys, and access tokens.
+  - Load them from environment variables or secret managers in the way the code base already does.
+  - Secrets pushed to remote repositories are leaked permanently even if later commits remove them.
+- Validate all inputs crossing trust boundaries.
+  - e.g. user inputs, network requests, files, and responses from external APIs.
+  - Never build SQL queries, shell commands, or HTML documents by concatenating untrusted strings. Use parameterized queries, argument lists, and escaping functions instead.
+- Grant the least privileges to code, processes, and credentials.
+  - e.g. `permissions` in GitHub Actions workflows and scopes of access tokens.
+- Never disable security features to make things work.
+  - e.g. TLS certificate verification, sandboxes, and signature or checksum verification.
+  - Fix the root causes instead, or ask users if you cannot.
+- Verify new dependencies before adding them.
+  - Check that the packages exist under the exact names and are actively maintained.
+  - Attackers publish malicious packages under names similar to popular ones or to ones AI agents tend to hallucinate.
+
 ## Version control
 
 - Commit your changes if you are working on a VCS repository and not on its default branch.
