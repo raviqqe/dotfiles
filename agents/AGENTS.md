@@ -26,7 +26,10 @@ After loading this prompt, just wait for another instruction that actually descr
   - Keep the notes concise. Verbose notes cost tokens on every future read and defeat their purpose.
 - Commit your changes in the notes to the Git repository of the knowledge base right after making them.
   - The history lets us trace and revert wrong or adversarial changes in the notes.
-  - Never push the repository anywhere.
+- The Git repository of the knowledge base might have a corresponding remote repository.
+  - If so, pull changes from it before reading the notes and push your commits to it right after making them.
+  - The remote repository shares the notes across machines.
+  - Never add or change remote repositories of the knowledge base yourself.
 - Note that the code bases evolve and the notes might be outdated.
   - Verify the notes against the actual code when they contradict what you observe, and update or remove the stale parts.
 - Never store secrets or other sensitive data in the knowledge base.
