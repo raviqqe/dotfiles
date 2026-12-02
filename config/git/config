@@ -30,6 +30,7 @@
 
 [init]
   defaultBranch = main
+  defaultObjectFormat = sha256
 
 [fetch]
   parallel = 0
