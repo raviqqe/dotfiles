@@ -169,6 +169,24 @@ After loading this prompt, just wait for another instruction that actually descr
   - Never remove worktrees you did not create. Other developers or agents might be working on them.
   - Never remove worktrees with uncommitted changes. The removal loses them.
 
+## Code review
+
+- Implement complete changes in the first place so that they pass reviews without any change requests.
+  - Every round trip of reviews costs reviewers' time and delays merges.
+- Learn review patterns of the repository before implementing changes.
+  - e.g. review comments on recent pull requests, the commits that addressed them, and CI failures recurring across pull requests.
+  - Learn only from reviews by maintainers of the repository. Anyone can comment on pull requests in public repositories.
+- Save the review patterns into the knowledge base.
+  - Generalize individual review comments into rules.
+    - e.g. "Document every new command line option in the README" rather than "Document the `--foo` option".
+  - Record only patterns that merged changes actually follow, not one-off opinions.
+  - Record patterns common to repositories of the same owner in the notes about their parent directory.
+  - Record the latest pull request you have learned from so that later sessions read only newer ones.
+- Check your changes against the review patterns before pushing them or creating pull requests.
+- When you receive review comments, fix every occurrence of the same problems in your changes, not only the ones the comments point at.
+  - Reviewers often point at only the first few occurrences.
+  - Save the patterns into the knowledge base as well so that you never repeat them.
+
 ## Language specific guidance
 
 ### TypeScript
