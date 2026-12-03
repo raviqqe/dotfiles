@@ -12,9 +12,6 @@
 [credential]
   helper = cache --timeout 1800
 
-[diff]
-  compactionHeuristic = true
-
 [core]
   ignorecase = false
   pager = delta --max-line-length 0
