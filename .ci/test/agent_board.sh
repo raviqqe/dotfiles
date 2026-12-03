@@ -59,7 +59,7 @@ in_directory() (
 
 create_repository() (
   git init -q "$home/repository"
-  git -C "$home/repository" -c user.name=test -c user.email=test@example.com -c commit.gpgsign=false \
+  git -C "$home/repository" -c user.name=test -c user.email=test@example.com -c commit.gpgSign=false \
     commit -q --allow-empty -m Test
   git -C "$home/repository" worktree add -q "$home/worktree"
 )

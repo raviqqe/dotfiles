@@ -13,7 +13,7 @@
   helper = cache --timeout 1800
 
 [core]
-  ignorecase = false
+  ignoreCase = false
   pager = delta --max-line-length 0
 
 [filter "lfs"]
@@ -33,7 +33,7 @@
   parallel = 0
 
 [commit]
-  gpgsign = true
+  gpgSign = true
 
 [gpg]
   format = ssh
