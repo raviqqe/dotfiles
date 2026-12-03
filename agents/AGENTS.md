@@ -249,7 +249,7 @@ After loading this prompt, just wait for another instruction that actually descr
 ## Isolation
 
 - Prefer running tests and destructive or state-changing commands within containers or virtual machines if they are available.
-  - e.g. `microsandbox` on Linux and macOS, and the `container` command on macOS.
+  - e.g. `microsandbox` on Linux and macOS, `podman` on Linux, and the `container` command on macOS.
   - Such commands might break the host machine or disturb other developers and agents working on it concurrently.
   - Commands that install packages, change system configurations, or delete files are typical examples.
 

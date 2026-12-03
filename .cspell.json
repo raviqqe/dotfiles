@@ -162,6 +162,7 @@
     "pipx",
     "pkgx",
     "pkgxdev",
+    "podman",
     "procs",
     "proto",
     "publicshare",
