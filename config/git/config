@@ -1,42 +1,42 @@
 [user]
-  name = Yota Toyama
-  email = raviqqe@gmail.com
-  signingKey = ~/.ssh/id_ed25519.pub
+name = Yota Toyama
+email = raviqqe@gmail.com
+signingKey = ~/.ssh/id_ed25519.pub
 
 [push]
-  default = simple
+default = simple
 
 [pull]
-  rebase = false
+rebase = false
 
 [credential]
-  helper = cache --timeout 1800
+helper = cache --timeout 1800
 
 [core]
-  ignoreCase = false
-  pager = delta --max-line-length 0
+ignoreCase = false
+pager = delta --max-line-length 0
 
 [filter "lfs"]
-  required = true
-  clean = git-lfs clean -- %f
-  smudge = git-lfs smudge -- %f
-  process = git-lfs filter-process
+required = true
+clean = git-lfs clean -- %f
+smudge = git-lfs smudge -- %f
+process = git-lfs filter-process
 
 [github]
-  user = raviqqe
+user = raviqqe
 
 [init]
-  defaultBranch = main
-  defaultObjectFormat = sha256
+defaultBranch = main
+defaultObjectFormat = sha256
 
 [fetch]
-  parallel = 0
+parallel = 0
 
 [commit]
-  gpgSign = true
+gpgSign = true
 
 [gpg]
-  format = ssh
+format = ssh
 
 [gpg "ssh"]
-  allowedSignersFile = ~/.ssh/signers
+allowedSignersFile = ~/.ssh/signers
