@@ -40,3 +40,6 @@ format = ssh
 
 [gpg "ssh"]
 allowedSignersFile = ~/.ssh/signers
+
+[include]
+path = ~/.config/git/local
