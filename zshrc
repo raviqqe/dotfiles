@@ -40,6 +40,6 @@ bindkey -a j history-substring-search-down
 # ssh-agent
 
 if [ -z "$SSH_AUTH_SOCK" ]; then
-  eval $(ssh-agent)
-  ssh-add
+  eval $(ssh-agent) >/dev/null
+  ssh-add -q
 fi

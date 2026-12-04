@@ -1,3 +1,4 @@
+Include local
 Host *
   AddKeysToAgent yes
   ServerAliveInterval 10

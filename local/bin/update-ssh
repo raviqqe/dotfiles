@@ -1,0 +1,55 @@
+#!/bin/sh
+
+set -e
+
+generate_macos() (
+  label=ssh
+  file=id_ecdsa_sk_rk_$label
+
+  if ! sc_auth list-ctk-identities | awk '{ print $4 }' | grep -x $label >/dev/null; then
+    sc_auth create-ctk-identity -k p-256-ne -l $label -t none
+  fi
+
+  if [ ! -f $file ]; then
+    SSH_ASKPASS=/usr/bin/true SSH_ASKPASS_REQUIRE=force \
+      ssh-keygen -w /usr/lib/ssh-keychain.dylib -K -N '' >&2
+  fi
+
+  echo $file
+)
+
+generate_linux() (
+  algorithm=ed25519
+  file=id_$algorithm
+
+  if [ ! -f $file ]; then
+    ssh-keygen -t $algorithm -f $file >&2
+  fi
+
+  echo $file
+)
+
+cd ~/.ssh
+
+if [ $(uname) = Darwin ]; then
+  file=$(generate_macos)
+else
+  file=$(generate_linux)
+fi
+
+if [ ! -f local ]; then
+  cat >local <<EOF
+Host github.com
+  IdentityFile ~/.ssh/$file
+  IdentitiesOnly yes
+EOF
+fi
+
+git config --file ~/.config/git/local user.signingKey "~/.ssh/$file"
+
+key=$(cut -d ' ' -f 1,2 $file.pub)
+
+if ! grep -Fs "$key" signers >/dev/null; then
+  email=$(git config user.email)
+  echo $email namespaces='"git"' $key >>signers
+fi
