@@ -26,7 +26,7 @@ SAVEHIST=$HISTSIZE
 # Prompt
 
 chpwd() (
-  ls
+  [ -t 0 ] && ls
 )
 
 # Plugins
