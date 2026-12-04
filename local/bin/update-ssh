@@ -43,6 +43,7 @@ Host github.com
   IdentityFile ~/.ssh/$file
   IdentitiesOnly yes
 EOF
+  chmod 600 local
 fi
 
 git config --file ~/.config/git/local user.signingKey "~/.ssh/$file"
