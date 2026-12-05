@@ -5,6 +5,14 @@ set -e
 root=$(cd "$(dirname "$0")/../.." && pwd)
 command=$root/local/bin/update-ssh
 
+if [ $(uname) = Darwin ]; then
+  key=id_ecdsa_sk_rk_ssh
+  key_type=sk-ecdsa-sha2-nistp256@openssh.com
+else
+  key=id_ed25519
+  key_type=ssh-ed25519
+fi
+
 fail() (
   printf '%s\n' "$@" >&2
   exit 1
@@ -40,12 +48,8 @@ update_ssh() (
   run_home "$command" </dev/null
 )
 
-key_file() (
-  run_home git config --type path user.signingKey
-)
-
-signer() (
-  echo "$(run_home git config user.email) namespaces=\"git\" $(cut -d ' ' -f 1,2 "$(key_file).pub")"
+key_signer() (
+  echo "$(run_home git config user.email) namespaces=\"git\" $(cut -d ' ' -f 1,2 "$home/.ssh/$key.pub")"
 )
 
 checksums() (
@@ -63,15 +67,24 @@ run() (
   "$1"
 )
 
+# Keys
+
+create_key() (
+  update_ssh
+
+  assert_file "$home/.ssh/$key"
+  assert_file "$home/.ssh/$key.pub"
+  assert_equal "$(cut -d ' ' -f 1 "$home/.ssh/$key.pub")" "$key_type"
+)
+
 # SSH
 
 write_ssh_config() (
   update_ssh
 
   assert_equal "$(cat "$home/.ssh/local")" "Host github.com
-  IdentityFile ~/.ssh/$(basename "$(key_file)")
+  IdentityFile ~/.ssh/$key
   IdentitiesOnly yes"
-  assert_equal "$(find "$home/.ssh/local" -perm 600)" "$home/.ssh/local"
 )
 
 keep_ssh_config() (
@@ -81,22 +94,27 @@ keep_ssh_config() (
   assert_equal "$(cat "$home/.ssh/local")" "Host example.com"
 )
 
+keep_ssh_config_private() (
+  update_ssh
+
+  assert_equal "$(find "$home/.ssh/local" -perm 600)" "$home/.ssh/local"
+)
+
 # Signers
 
 add_signer() (
   update_ssh
 
-  assert_equal "$(cat "$home/.ssh/signers")" "$(signer)"
+  assert_equal "$(cat "$home/.ssh/signers")" "$(key_signer)"
 )
 
 keep_other_signer() (
-  ssh-keygen -q -t ed25519 -N '' -f "$home/key"
-  signers="other@example.com namespaces=\"git\" $(cut -d ' ' -f 1,2 "$home/key.pub")"
-  echo "$signers" >"$home/.ssh/signers"
+  signer='other@example.com namespaces="git" ssh-ed25519 key'
+  echo "$signer" >"$home/.ssh/signers"
   update_ssh
 
-  assert_equal "$(cat "$home/.ssh/signers")" "$signers
-$(signer)"
+  assert_equal "$(cat "$home/.ssh/signers")" "$signer
+$(key_signer)"
 )
 
 fail_without_email() (
@@ -111,20 +129,17 @@ fail_without_email() (
 set_signing_key() (
   update_ssh
 
-  file=$(key_file)
-
-  assert_equal "$(dirname "$file")" "$home/.ssh"
-  assert_file "$file"
-  assert_file "$file.pub"
+  assert_equal "$(git config --file "$home/.config/git/local" user.signingKey)" "~/.ssh/$key"
+  assert_equal "$(cat "$home/.config/git/config")" "$(cat "$root/config/git/config")"
 )
 
 keep_git_config() (
-  echo '[user]
-signingKey = ~/.ssh/id_rsa' >"$home/.config/git/local"
+  config='[user]
+signingKey = ~/.ssh/id_rsa'
+  echo "$config" >"$home/.config/git/local"
   update_ssh
 
-  assert_equal "$(cat "$home/.config/git/local")" "[user]
-signingKey = ~/.ssh/id_rsa"
+  assert_equal "$(cat "$home/.config/git/local")" "$config"
 )
 
 sign_commit() (
@@ -135,14 +150,14 @@ sign_commit() (
   assert_equal "$(run_home git -C "$home/repository" log -1 --format=%G?)" G
 )
 
-# Updates
+# Reruns
 
-run_twice() (
+change_nothing_on_rerun() (
   update_ssh
-  files=$(checksums)
+  checksums=$(checksums)
   update_ssh
 
-  assert_equal "$(checksums)" "$files"
+  assert_equal "$(checksums)" "$checksums"
 )
 
 for name in $(sed -n '1,/^run() ($/d; s/^\([^ ]*\)() ($/\1/p' "$0"); do
