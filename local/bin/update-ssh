@@ -1,6 +1,6 @@
 #!/bin/sh
 
-set -ex
+set -e
 
 update_linux() (
   algorithm=ed25519
