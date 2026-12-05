@@ -29,7 +29,19 @@ jobs:
         shell: sh -ec "if [ -r ~/.profile ]; then . ~/.profile; fi && . {0}"
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: swatinem/rust-cache@v2.9.3
+      - run: |
+          if [ -d ~/.cargo/bin ]; then
+            ls ~/.cargo/bin
+          fi > $RUNNER_TEMP/cargo-bin
+      - uses: actions/cache/restore@v6.1.0
+        id: cache
+        with:
+          path: |
+            ~/.cargo/bin
+            ~/.cargo/.crates.toml
+            ~/.cargo/.crates2.json
+          key: cargo-install-${{ runner.os }}-${{ runner.arch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: cargo-install-${{ runner.os }}-${{ runner.arch }}-
       - run: |
           sudo apt -y remove firefox google-* llvm* microsoft-* php*
           sudo apt -y autoremove
@@ -45,6 +57,16 @@ jobs:
       - run: ~/.dotfiles/local/bin/update-homebrew
       - run: rcup -f
       - run: update
+      - run: cd ~/.cargo/bin && rm -f $(cat $RUNNER_TEMP/cargo-bin)
+        if: github.ref == 'refs/heads/main'
+      - uses: actions/cache/save@v6.1.0
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: |
+            ~/.cargo/bin
+            ~/.cargo/.crates.toml
+            ~/.cargo/.crates2.json
+          key: ${{ steps.cache.outputs.cache-primary-key }}
   update_ssh:
     strategy:
       fail-fast: false
