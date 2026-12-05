@@ -2,7 +2,18 @@
 
 set -e
 
-generate_macos() (
+update_linux() (
+  algorithm=ed25519
+  file=id_$algorithm
+
+  if [ ! -f $file ]; then
+    ssh-keygen -t $algorithm -f $file >&2
+  fi
+
+  echo $file
+)
+
+update_macos() (
   label=ssh
   file=id_ecdsa_sk_rk_$label
 
@@ -18,39 +29,43 @@ generate_macos() (
   echo $file
 )
 
-generate_linux() (
-  algorithm=ed25519
-  file=id_$algorithm
+update_key() (
+  cd ~/.ssh
 
-  if [ ! -f $file ]; then
-    ssh-keygen -t $algorithm -f $file >&2
+  if [ $(uname) = Darwin ]; then
+    file=$(update_macos)
+  else
+    file=$(update_linux)
+  fi
+
+  if [ ! -f local ]; then
+    cat >local <<EOF
+Host github.com
+  IdentityFile ~/.ssh/$file
+  IdentitiesOnly yes
+EOF
+    chmod 600 local
+  fi
+
+  key=$(cut -d ' ' -f 1,2 $file.pub)
+
+  if ! grep -Fs "$key" signers >&2; then
+    email=$(git config user.email)
+    echo $email namespaces='"git"' $key >>signers
   fi
 
   echo $file
 )
 
-cd ~/.ssh
+update_git() (
+  file=$1
 
-if [ $(uname) = Darwin ]; then
-  file=$(generate_macos)
-else
-  file=$(generate_linux)
-fi
+  config=$HOME/.config/git/local
 
-if [ ! -f local ]; then
-  cat >local <<EOF
-Host github.com
-  IdentityFile ~/.ssh/$file
-  IdentitiesOnly yes
-EOF
-  chmod 600 local
-fi
+  if [ ! -f $config ]; then
+    git config --file $config user.signingKey "~/.ssh/$file"
+  fi
+)
 
-git config --file ~/.config/git/local user.signingKey "~/.ssh/$file"
-
-key=$(cut -d ' ' -f 1,2 $file.pub)
-
-if ! grep -Fs "$key" signers >/dev/null; then
-  email=$(git config user.email)
-  echo $email namespaces='"git"' $key >>signers
-fi
+file=$(update_key)
+update_git $file
