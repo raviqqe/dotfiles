@@ -11,7 +11,7 @@ description: Implement a design as pull requests in relevant repositories withou
    - The design document might be given as a local file, an online document, etc.
 2. Plan pull requests that implement the design in all relevant repositories.
    - Decide the interfaces, protocols, and data formats shared among the pull requests so that they can be implemented independently.
-   - If pull requests in the same repository depend on each other, stack them on the branches of the pull requests they depend on.
+   - Stack dependent pull requests in the same repository with each other.
 3. Spawn an implementor sub-agent for each pull request, and coordinate them concurrently through the following steps rather than working on the steps yourself.
    1. Have the implementor implement its part of the design.
       - Work in its own worktree or clone so that it never interferes with any existing worktree.
