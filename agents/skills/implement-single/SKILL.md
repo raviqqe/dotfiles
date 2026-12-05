@@ -1,9 +1,9 @@
 ---
-name: implement
-description: Implement a design as a pull request.
+name: implement-single
+description: Implement a design as a single pull request.
 ---
 
-# Implementation of a design
+# Implementation of a design as a single pull request
 
 ## Process
 
