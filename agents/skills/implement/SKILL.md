@@ -1,9 +1,9 @@
 ---
-name: implement-many
-description: Implement a design as many pull requests in relevant repositories.
+name: implement
+description: Implement a design as pull requests in relevant repositories.
 ---
 
-# Implementation of a design as many pull requests
+# Implementation of a design
 
 ## Process
 
