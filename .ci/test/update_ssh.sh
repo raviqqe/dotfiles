@@ -6,10 +6,10 @@ root=$(cd "$(dirname "$0")/../.." && pwd)
 command=$root/local/bin/update-ssh
 
 if [ $(uname) = Darwin ]; then
-  key=id_ecdsa_sk_rk_ssh
+  key_file=id_ecdsa_sk_rk_ssh
   key_type=sk-ecdsa-sha2-nistp256@openssh.com
 else
-  key=id_ed25519
+  key_file=id_ed25519
   key_type=ssh-ed25519
 fi
 
@@ -49,7 +49,7 @@ update_ssh() (
 )
 
 key_signer() (
-  echo "$(run_home git config user.email) namespaces=\"git\" $(cut -d ' ' -f 1,2 "$home/.ssh/$key.pub")"
+  echo "$(run_home git config user.email) namespaces=\"git\" $(cut -d ' ' -f 1,2 "$home/.ssh/$key_file.pub")"
 )
 
 checksums() (
@@ -72,9 +72,9 @@ run() (
 create_key() (
   update_ssh
 
-  assert_file "$home/.ssh/$key"
-  assert_file "$home/.ssh/$key.pub"
-  assert_equal "$(cut -d ' ' -f 1 "$home/.ssh/$key.pub")" "$key_type"
+  assert_file "$home/.ssh/$key_file"
+  assert_file "$home/.ssh/$key_file.pub"
+  assert_equal "$(cut -d ' ' -f 1 "$home/.ssh/$key_file.pub")" "$key_type"
 )
 
 # SSH
@@ -83,7 +83,7 @@ write_ssh_config() (
   update_ssh
 
   assert_equal "$(cat "$home/.ssh/local")" "Host github.com
-  IdentityFile ~/.ssh/$key
+  IdentityFile ~/.ssh/$key_file
   IdentitiesOnly yes"
 )
 
@@ -129,7 +129,7 @@ fail_without_email() (
 set_signing_key() (
   update_ssh
 
-  assert_equal "$(git config --file "$home/.config/git/local" user.signingKey)" "~/.ssh/$key"
+  assert_equal "$(git config --file "$home/.config/git/local" user.signingKey)" "~/.ssh/$key_file"
   assert_equal "$(cat "$home/.config/git/config")" "$(cat "$root/config/git/config")"
 )
 
