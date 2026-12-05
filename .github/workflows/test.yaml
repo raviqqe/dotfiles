@@ -45,10 +45,22 @@ jobs:
       - run: ~/.dotfiles/local/bin/update-homebrew
       - run: rcup -f
       - run: update
+  update_ssh:
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - xcode-27
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: .ci/test/update_ssh.sh
   test:
     needs:
       - agent_board
       - install
+      - update_ssh
     if: always()
     runs-on: ubuntu-latest
     steps:
