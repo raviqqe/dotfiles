@@ -1,6 +1,7 @@
 cpu: 8
 disk: 128
 memory: 8
+mounts: []
 runtime: docker
-vmType: vz
 sshConfig: false
+vmType: vz
