@@ -31,6 +31,12 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - id: rust
         run: echo version=$(rustc --version | cut -d ' ' -f 2) > ${{ github.output }}
+      - run: |
+          echo ${{ steps.rust.outputs.version }}
+          command -v jq rustc cargo || true
+          ls -li ~/.cargo/bin || true
+          ls -l ~/.cargo || true
+        shell: sh
       - uses: actions/cache/restore@v6.1.0
         id: cache
         with:
@@ -40,6 +46,12 @@ jobs:
             ~/.cargo/.crates2.json
           key: cargo-install-${{ runner.arch }}-${{ runner.os }}-${{ steps.rust.outputs.version }}-${{ github.run_id }}
           restore-keys: cargo-install-${{ runner.arch }}-${{ runner.os }}-${{ steps.rust.outputs.version }}-
+      - run: |
+          echo hit=${{ steps.cache.outputs.cache-hit }} matched=${{ steps.cache.outputs.cache-matched-key }}
+          ls -li ~/.cargo/bin || true
+          ls -l ~/.cargo || true
+          jq -r '.installs | keys[]' ~/.cargo/.crates2.json || true
+        shell: sh
       - run: |
           sudo apt -y remove firefox google-* llvm* microsoft-* php*
           sudo apt -y autoremove
@@ -61,8 +73,11 @@ jobs:
           files=$(jq -r '$ARGS.positional - [.installs[].bins[]] | .[]' ../.crates2.json --args *)
           rm -f $files
         shell: sh
+      - run: |
+          command -v jq
+          ls -li ~/.cargo/bin
+        shell: sh
       - uses: actions/cache/save@v6.1.0
-        if: github.ref == 'refs/heads/main'
         with:
           path: |
             ~/.cargo/bin
