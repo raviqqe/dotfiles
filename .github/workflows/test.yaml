@@ -29,19 +29,17 @@ jobs:
         shell: sh -ec "if [ -r ~/.profile ]; then . ~/.profile; fi && . {0}"
     steps:
       - uses: actions/checkout@v7.0.1
-      - run: |
-          if [ -d ~/.cargo/bin ]; then
-            ls ~/.cargo/bin
-          fi > $RUNNER_TEMP/cargo-bin
-      - uses: actions/cache/restore@v6.1.0
-        id: cache
+      - id: rust
+        run: echo version=$(rustc --version | cut -d ' ' -f 2) > $GITHUB_OUTPUT
+      - id: cache
+        uses: actions/cache/restore@v6.1.0
         with:
           path: |
             ~/.cargo/bin
             ~/.cargo/.crates.toml
             ~/.cargo/.crates2.json
-          key: cargo-install-${{ runner.os }}-${{ runner.arch }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: cargo-install-${{ runner.os }}-${{ runner.arch }}-
+          key: cargo-install-${{ runner.arch }}-${{ runner.os }}-${{ steps.rust.outputs.version }}-${{ github.run_id }}
+          restore-keys: cargo-install-${{ runner.arch }}-${{ runner.os }}-${{ steps.rust.outputs.version }}-
       - run: |
           sudo apt -y remove firefox google-* llvm* microsoft-* php*
           sudo apt -y autoremove
@@ -57,8 +55,11 @@ jobs:
       - run: ~/.dotfiles/local/bin/update-homebrew
       - run: rcup -f
       - run: update
-      - run: cd ~/.cargo/bin && rm -f $(cat $RUNNER_TEMP/cargo-bin)
-        if: github.ref == 'refs/heads/main'
+      - run: |
+          cd ~/.cargo/bin
+          files=$(jq -r '$ARGS.positional - [.installs[].bins[]] | .[]' ../.crates2.json --args *)
+          rm -f $files
+        shell: sh
       - uses: actions/cache/save@v6.1.0
         if: github.ref == 'refs/heads/main'
         with:
