@@ -30,9 +30,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - id: rust
-        run: echo version=$(rustc --version | cut -d ' ' -f 2) > $GITHUB_OUTPUT
-      - id: cache
-        uses: actions/cache/restore@v6.1.0
+        run: echo version=$(rustc --version | cut -d ' ' -f 2) > ${{ github.output }}
+      - uses: actions/cache/restore@v6.1.0
+        id: cache
         with:
           path: |
             ~/.cargo/bin
@@ -55,6 +55,7 @@ jobs:
       - run: ~/.dotfiles/local/bin/update-homebrew
       - run: rcup -f
       - run: update
+      # The profile is only for Zsh after the update.
       - run: |
           cd ~/.cargo/bin
           files=$(jq -r '$ARGS.positional - [.installs[].bins[]] | .[]' ../.crates2.json --args *)
