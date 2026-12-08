@@ -1,5 +1,0 @@
-#!/bin/sh
-
-set -e
-
-brew install alacritty firefox lima
