@@ -275,7 +275,7 @@ After loading this prompt, just wait for another instruction that actually descr
 - Operations involving SSH, such as Git commits, pushes, and pulls, might take a long time to complete because users authorize them manually.
   - e.g. Users approve each use of their SSH keys for commit signing and authentication to remote repositories.
   - Give such commands long timeouts or run them in the background, and wait for them to finish.
-  - Never cancel or retry them as if they hung. Retries pile up authorization requests for users.
+  - Retry them if they fail, such as when authorization requests time out.
 
 ## Sub-agents
 
