@@ -32,21 +32,19 @@ for crate in \
   jnv \
   kache \
   microsandbox \
-  mstak \
-  mstak-interpret \
   muffy \
   procs \
   ripgrep \
   schemat \
   sheldon \
   '--bin sqruff sqruff' \
-  stak \
   stak-compile \
   stak-decode \
-  stak-interpret \
   stak-minify \
   stak-profile \
   stak-repl \
+  stak-run \
+  stak-vm-run \
   static-web-server \
   tailspin \
   tealdeer \
