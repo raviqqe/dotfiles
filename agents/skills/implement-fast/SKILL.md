@@ -19,7 +19,7 @@ description: Implement a design as pull requests in relevant repositories withou
       - Ask the user to review the pull request if no one else can.
    3. Have the implementor merge the pull request by itself as soon as it becomes mergeable rather than waiting for someone else to merge or close it.
       - Monitor the pull request every few minutes until then.
-      - Fix its failing checks.
+      - Fix its failing checks and CI jobs.
       - Address review comments on it.
       - Resolve conflicts with its base branch by merging the base branch, or by rebasing onto it if the conflicts are too large or the repository enforces rebases.
       - Merge a stacked pull request only after the pull request below it is merged and its base branch is changed to the base branch of that pull request.
