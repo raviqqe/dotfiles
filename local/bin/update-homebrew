@@ -18,7 +18,6 @@ brew install -y \
   chezscheme \
   clang-format \
   cmake \
-  colima \
   corepack \
   csvq \
   curl \
