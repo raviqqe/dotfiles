@@ -25,6 +25,7 @@
     "clangd-lsp@claude-plugins-official": true
   },
   "feedbackDrafts": "off",
+  "feedbackSurveyRate": 0,
   "effortLevel": "xhigh",
   "modelSettings": {
     "claude-fable-5-1": {
