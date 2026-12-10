@@ -14,12 +14,9 @@ brew install -y \
   automake \
   awscli \
   buf \
-  ccache \
-  chezscheme \
   clang-format \
   cmake \
   corepack \
-  csvq \
   curl \
   deno \
   docker \
@@ -32,14 +29,11 @@ brew install -y \
   git-lfs \
   gnupg \
   go \
-  herdr \
   jq \
-  koka \
   ldns \
   lld \
   lua \
   lua-language-server \
-  luarocks \
   make \
   minimal-racket \
   mold \
