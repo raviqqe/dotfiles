@@ -10,12 +10,6 @@
   "permissions": {
     "defaultMode": "auto"
   },
-  "autoMode": {
-    "allow": [
-      "$defaults",
-      "Knowledge base sync: `git push` of commits in the agent knowledge base repository at ~/.cache/agents/knowledge in the home directory to its existing remote, as the user's global instructions direct. This covers only that repository, and neither force pushes nor changes to its remotes."
-    ]
-  },
   "enableWorkflows": true,
   "enabledPlugins": {
     "rust-analyzer-lsp@claude-plugins-official": true,
@@ -24,8 +18,8 @@
     "gopls-lsp@claude-plugins-official": true,
     "clangd-lsp@claude-plugins-official": true
   },
-  "feedbackDrafts": "off",
   "feedbackSurveyRate": 0,
+  "feedbackDrafts": "off",
   "effortLevel": "xhigh",
   "modelSettings": {
     "claude-fable-5-1": {
@@ -41,5 +35,11 @@
   "skipWorkflowUsageWarning": true,
   "autoCompactEnabled": true,
   "switchModelsOnFlag": true,
-  "skipAutoPermissionPrompt": true
+  "skipAutoPermissionPrompt": true,
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Knowledge base sync: `git push` of commits in the agent knowledge base repository at ~/.cache/agents/knowledge in the home directory to its existing remote, as the user's global instructions direct. This covers only that repository, and neither force pushes nor changes to its remotes."
+    ]
+  }
 }
