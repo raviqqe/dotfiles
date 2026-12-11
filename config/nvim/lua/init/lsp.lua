@@ -31,7 +31,6 @@ vim.lsp.config('rust_analyzer', {
 
 vim.lsp.enable({
   "astro",
-  "biome",
   "buf_ls",
   "cairo_ls",
   "clangd",
@@ -45,6 +44,7 @@ vim.lsp.enable({
   "metals",
   "move_analyzer",
   "oxfmt",
+  "oxlint",
   "pylsp",
   "pyrefly",
   "rubocop",
