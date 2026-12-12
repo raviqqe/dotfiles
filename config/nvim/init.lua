@@ -99,9 +99,11 @@ for _, mode in ipairs({ "n", "v" }) do
   set_keymap(mode, "gk", "k")
 end
 
-set_keymap("n", "Q", ":q!<cr>", { silent = true })
 set_keymap("n", "Y", "y$")
-set_keymap("n", "<esc><esc>", ":nohlsearch<cr>", { silent = true })
+set_keymap("n", "<esc><esc>", function()
+  vim.cmd.nohlsearch()
+  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+end)
 
 set_keymap("i", "<c-h>", "<left>")
 set_keymap("i", "<c-j>", "<down>")
