@@ -124,7 +124,7 @@ vim.api.nvim_create_autocmd("InsertLeave", {
   pattern = { "*" },
   nested = true,
   callback = function()
-    if vim.api.nvim_buf_get_option(0, "buftype") == "" then
+    if vim.bo.buftype == "" then
       vim.cmd("write")
     end
   end,

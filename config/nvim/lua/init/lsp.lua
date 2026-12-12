@@ -7,7 +7,14 @@ vim.keymap.set("n", "<leader>e", vim.lsp.buf.references, options)
 vim.keymap.set("n", "<leader>n", vim.lsp.buf.rename, options)
 vim.keymap.set("n", "<leader>t", vim.lsp.buf.type_definition, options)
 vim.keymap.set("n", "<leader>y", vim.lsp.buf.implementation, options)
-vim.keymap.set("n", "<leader>x", vim.diagnostic.goto_next, options)
+vim.keymap.set("n", "<leader>x", function()
+  vim.diagnostic.jump({
+    count = 1,
+    on_jump = function()
+      vim.diagnostic.open_float({ scope = "cursor", focus = false })
+    end,
+  })
+end, options)
 vim.keymap.set("n", "<leader>z", vim.diagnostic.setloclist, options)
 vim.keymap.set('i', '<c-f>', vim.lsp.inline_completion.get, options)
 
