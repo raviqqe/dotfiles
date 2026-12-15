@@ -52,6 +52,8 @@ After loading this prompt, just wait for another instruction that actually descr
 - Do not make any unnecessary changes.
   - Reviewing code is very costly and requires human intervention.
   - Think twice before making changes if they are truly necessary for the given task.
+- Do not solve nonexistent problems.
+  - Verify that the problem can happen and its impact justifies the cost of maintaining the solution.
 - If you are stuck on thinking or finding solutions over 5 minutes, do not hesitate to ask for help, get feedback from, or ask questions to users.
 
 ## Naming
