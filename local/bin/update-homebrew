@@ -39,6 +39,7 @@ brew install -y \
   mold \
   neovim \
   node \
+  opentofu \
   python \
   rcm \
   ruby \
