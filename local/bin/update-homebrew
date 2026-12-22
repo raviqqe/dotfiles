@@ -12,7 +12,6 @@ brew upgrade -y
 
 brew install -y \
   automake \
-  awscli \
   buf \
   clang-format \
   cmake \
