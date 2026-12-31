@@ -13,7 +13,7 @@ rustup update
 for crate in \
   ast-grep \
   bat \
-  '--bin btm bottom' \
+  '--bin btm --no-default-features bottom' \
   cargo-expand \
   cargo-insta \
   cargo-machete \
